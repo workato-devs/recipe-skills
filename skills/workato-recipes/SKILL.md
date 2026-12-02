@@ -161,6 +161,7 @@ The `workato` provider is **built-in** and should **NOT** be in the recipe's `co
 | Messaging Topic Trigger | [triggers/messaging-topic.md](triggers/messaging-topic.md) |
 | Publish to Topic Action | [triggers/messaging-topic.md](triggers/messaging-topic.md) |
 | Adhoc HTTP Actions | [patterns/adhoc-http-actions.md](patterns/adhoc-http-actions.md) |
+| HTTP Connection Setup (`rest`, API provisioning) | [patterns/http-connection-setup.md](patterns/http-connection-setup.md) |
 | JWT Bearer Auth | [patterns/jwt-auth.md](patterns/jwt-auth.md) |
 | API Platform Artifacts | [patterns/api-platform-artifacts.md](patterns/api-platform-artifacts.md) |
 

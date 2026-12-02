@@ -56,6 +56,7 @@ templates:
 # Patterns
 patterns:
   - patterns/adhoc-http-actions.md
+  - patterns/http-connection-setup.md
   - patterns/custom-connector-actions.md
   - patterns/api-platform-artifacts.md
   - patterns/variables-and-lists.md

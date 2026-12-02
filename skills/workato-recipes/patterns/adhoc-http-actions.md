@@ -161,6 +161,8 @@ For nested data:
 
 ## `make_request_v2` (for `rest` provider)
 
+> Creating the `rest` **connection** (base URL, header auth, a second HTTP connection via `rest_secondary`) and provisioning it through the API is covered in [http-connection-setup.md](http-connection-setup.md).
+
 The generic REST connector (`rest` provider) uses `make_request_v2` instead of `__adhoc_http_action`. The input structure is completely different.
 
 ### Basic Structure
