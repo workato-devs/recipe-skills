@@ -83,6 +83,7 @@ Run the inline checklist in each pattern your recipe uses:
 - [Repeat-While](control-flow/repeat-while.md#validation-checklist)
 - [Variables & Lists](patterns/variables-and-lists.md#validation-checklist)
 - [Adhoc HTTP Actions](patterns/adhoc-http-actions.md#validation-checklist)
+- [HTTP Connection Setup](patterns/http-connection-setup.md#validation-checklist)
 - [Custom Connector Actions](patterns/custom-connector-actions.md#validation-checklist)
 - [API Endpoint Trigger](triggers/api-endpoint.md#validation-checklist)
 - [Callable Recipe Trigger](triggers/callable-recipe.md#validation-checklist)
