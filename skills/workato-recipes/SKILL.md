@@ -163,6 +163,7 @@ The `workato` provider is **built-in** and should **NOT** be in the recipe's `co
 | Adhoc HTTP Actions | [patterns/adhoc-http-actions.md](patterns/adhoc-http-actions.md) |
 | JWT Bearer Auth | [patterns/jwt-auth.md](patterns/jwt-auth.md) |
 | API Platform Artifacts | [patterns/api-platform-artifacts.md](patterns/api-platform-artifacts.md) |
+| Demo Data Recipes (seed / check / remove) | [patterns/demo-data-recipes.md](patterns/demo-data-recipes.md) |
 
 ---
 
