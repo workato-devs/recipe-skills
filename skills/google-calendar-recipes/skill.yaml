@@ -1,0 +1,34 @@
+# Google Calendar Recipes Skill for Workato
+name: google-calendar-recipes
+version: 1.0.0
+description: >
+  Google Calendar integration recipes for Workato. Enables AI agents to generate valid recipe JSON for creating, searching and deleting events, checking availability, and calling the Calendar API with adhoc HTTP, including time-zone and primary-calendar handling.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Create, update, search and delete calendar events
+  - Check availability for a time window
+  - React to new, updated, starting or ending events
+  - Adhoc HTTP for Google Calendar API operations
+  - Handle time zones and the primary calendar
+
+entry_point: SKILL.md
+
+patterns:
+  - patterns/calendar-windows-and-demo-events.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - google-calendar
+
+tags:
+  - google-calendar
+  - integration
+  - recipes

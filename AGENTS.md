@@ -26,6 +26,7 @@ Match the user's request to a connector and load that skill (after the base skil
 | Recipe fundamentals only (triggers, control flow, datapills, formulas, API endpoints) | `skills/workato-recipes/SKILL.md` (base — always) |
 | Salesforce (records, SObjects, upsert, SOQL) | `skills/salesforce-recipes/SKILL.md` |
 | Slack or Workbot (slash commands, dialogs, messages) | `skills/slack-recipes/SKILL.md` |
+| Google Calendar (events, availability, time zones) | `skills/google-calendar-recipes/SKILL.md` |
 | Stripe (customers, payments, refunds) | `skills/stripe-recipes/SKILL.md` |
 | Gmail (send, search, labels, messages) | `skills/gmail-recipes/SKILL.md` |
 | Jira (issues, JQL, sprints) | `skills/jira-recipes/SKILL.md` |
