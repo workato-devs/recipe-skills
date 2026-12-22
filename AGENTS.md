@@ -28,6 +28,7 @@ Match the user's request to a connector and load that skill (after the base skil
 | Slack or Workbot (slash commands, dialogs, messages) | `skills/slack-recipes/SKILL.md` |
 | Stripe (customers, payments, refunds) | `skills/stripe-recipes/SKILL.md` |
 | Gmail (send, search, labels, messages) | `skills/gmail-recipes/SKILL.md` |
+| HubSpot (CRM records, custom properties, batch endpoints) | `skills/hubspot-recipes/SKILL.md` |
 | Jira (issues, JQL, sprints) | `skills/jira-recipes/SKILL.md` |
 | Asana (tasks, projects, portfolios, goals) | `skills/asana-recipes/SKILL.md` |
 | Workato Data Tables (CRUD, search, batch, the `workato_db_table` connector) | `skills/datatable-recipes/SKILL.md` |

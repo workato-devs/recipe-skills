@@ -1,0 +1,40 @@
+# HubSpot Recipes Skill for Workato
+# A knowledge bundle that teaches AI agents how to write HubSpot integration
+# recipes using Workato's recipe JSON format.
+
+name: hubspot-recipes
+version: 1.0.0
+description: >
+  HubSpot integration recipes for Workato. This skill enables AI agents to
+  generate valid Workato recipe JSON for HubSpot CRM operations, including
+  custom properties and batch endpoints through adhoc HTTP.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Search, create, update and archive CRM records
+  - React to new or updated records, form submissions and list membership
+  - Create and inspect custom properties
+  - Batch upsert, read and archive through the HubSpot API
+  - Adhoc HTTP for HubSpot API operations
+
+entry_point: SKILL.md
+
+patterns:
+  - patterns/custom-properties-and-batch-endpoints.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - hubspot
+
+tags:
+  - hubspot
+  - crm
+  - integration
+  - recipes
