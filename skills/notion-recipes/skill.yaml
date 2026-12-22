@@ -1,0 +1,40 @@
+# Notion Recipes Skill for Workato
+# A knowledge bundle that teaches AI agents how to write Notion recipes with
+# the Workato community-library Notion connector, using adhoc HTTP.
+
+name: notion-recipes
+version: 1.0.0
+description: >
+  Notion integration recipes for Workato. This skill enables AI agents to
+  generate valid Workato recipe JSON for Notion through the community-library
+  Notion connector, whose operations are not visible to the recipe builder, so
+  recipes call the Notion API with adhoc HTTP.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Find, create and archive Notion pages and databases through adhoc HTTP
+  - Query a database and read its rows
+  - Identify the workspace-specific provider name of the installed connector
+  - Match containers by exact title before changing them
+
+entry_point: SKILL.md
+
+patterns:
+  - patterns/notion-api-via-adhoc-http.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - notion
+
+tags:
+  - notion
+  - community-connector
+  - integration
+  - recipes

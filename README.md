@@ -32,6 +32,7 @@ Workato Developer Skills teach AI agents how to generate valid Workato recipe JS
 | [datatable-recipes](skills/datatable-recipes/) | Workato Data Tables | 7 | 4 |
 | [gmail-recipes](skills/gmail-recipes/) | Gmail | 3 | 1 |
 | [jira-recipes](skills/jira-recipes/) | Jira | 17 | 11 |
+| [notion-recipes](skills/notion-recipes/) | Notion (community connector, adhoc HTTP only) | 0 | 0 |
 | [salesforce-recipes](skills/salesforce-recipes/) | Salesforce | 32 | 15 |
 | [slack-recipes](skills/slack-recipes/) | Slack (native + Workbot) | 9 | 2 |
 | [stripe-recipes](skills/stripe-recipes/) | Stripe | 7 | 4 |
@@ -123,6 +124,7 @@ Skills are structured around a key principle: **lint rules own the "what," instr
 - [asana-recipes](skills/asana-recipes/SKILL.md) -- Asana task and project management
 - [gmail-recipes](skills/gmail-recipes/SKILL.md) -- Gmail email operations
 - [jira-recipes](skills/jira-recipes/SKILL.md) -- Jira issue tracking and JQL
+- [notion-recipes](skills/notion-recipes/SKILL.md) -- Notion pages and databases through the community connector
 - [salesforce-recipes](skills/salesforce-recipes/SKILL.md) -- Salesforce CRM operations
 - [slack-recipes](skills/slack-recipes/SKILL.md) -- Slack and Workbot integration
 - [stripe-recipes](skills/stripe-recipes/SKILL.md) -- Stripe payment processing
