@@ -23,6 +23,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/search-database.json
+
 patterns:
   - patterns/notion-api-via-adhoc-http.md
 

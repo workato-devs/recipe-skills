@@ -119,6 +119,14 @@ Run the base checklist first, then [validation-checklist.md](validation-checklis
 
 ---
 
+## Templates
+
+- [templates/search-database.json](templates/search-database.json): Searches Notion for a database by title through adhoc HTTP. Compare the returned titles yourself. The provider string in this file belongs to the validation workspace and must be replaced.
+
+Every template was pushed to a Workato workspace with `wk push` and run with **Test recipe**, and it succeeded. Replace `account_id.name` and `zip_name` in `config` with the connection in your own project. Templates are callable (function) recipes that return a fixed status, so keep them as starting points and replace the return with your own result.
+
+---
+
 ## References
 
 - [lint-rules.json](lint-rules.json): valid action and trigger names
