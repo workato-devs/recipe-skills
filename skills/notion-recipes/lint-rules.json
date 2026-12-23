@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "connector": "notion",
+  "connector_internals": [],
+  "valid_action_names": [
+    "__adhoc_http_action"
+  ],
+  "valid_trigger_names": [],
+  "action_rules": []
+}

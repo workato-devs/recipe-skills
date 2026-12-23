@@ -1,0 +1,359 @@
+{
+  "code": {
+    "as": "execute_trigger",
+    "block": [
+      {
+        "as": "search_database_001",
+        "extended_input_schema": [
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "hint": "Base URI is \u003cb\u003ehttps://api.notion.com/\u003c/b\u003e - path will be appended to this URI. Use absolute URI to override this base URI.",
+            "label": "Path",
+            "name": "path",
+            "optional": false,
+            "type": "string"
+          },
+          {
+            "control_type": "select",
+            "default": "json",
+            "extends_schema": true,
+            "label": "Request type",
+            "name": "request_type",
+            "optional": true,
+            "pick_list": [
+              [
+                "JSON request body",
+                "json"
+              ],
+              [
+                "URL encoded form",
+                "urlencoded"
+              ],
+              [
+                "Multipart form",
+                "multipart"
+              ],
+              [
+                "Raw JSON request body",
+                "raw"
+              ],
+              [
+                "XML request body",
+                "xml"
+              ],
+              [
+                "Plain text",
+                "text"
+              ],
+              [
+                "Raw request body",
+                "rawdata"
+              ]
+            ],
+            "sticky": false,
+            "type": "string"
+          },
+          {
+            "control_type": "select",
+            "default": "json",
+            "extends_schema": true,
+            "label": "Response type",
+            "name": "response_type",
+            "optional": true,
+            "pick_list": [
+              [
+                "JSON response",
+                "json"
+              ],
+              [
+                "Raw JSON Response",
+                "raw"
+              ],
+              [
+                "XML Response",
+                "xml2"
+              ],
+              [
+                "Raw response",
+                "text"
+              ]
+            ],
+            "sticky": false,
+            "type": "string"
+          },
+          {
+            "extends_schema": false,
+            "label": "Input",
+            "name": "input",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text-area",
+                "extends_schema": false,
+                "label": "Data",
+                "name": "data",
+                "optional": true,
+                "sticky": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "control_type": "key_value",
+            "empty_list_text": "Refer to the API documentation and add required headers to this HTTP request",
+            "empty_list_title": "Does this HTTP request require headers?",
+            "extends_schema": false,
+            "item_label": "Header",
+            "label": "Request headers",
+            "name": "request_headers",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Name",
+                "name": "name",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Value",
+                "name": "value",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "control_type": "schema-designer",
+            "extends_schema": true,
+            "label": "Response body",
+            "name": "output",
+            "optional": true,
+            "sample_data_type": "json_http",
+            "schema_neutral": true,
+            "sticky": true,
+            "type": "string"
+          },
+          {
+            "control_type": "schema-designer",
+            "extends_schema": true,
+            "label": "Response headers",
+            "name": "response_headers",
+            "optional": true,
+            "sample_data_type": "json_http",
+            "schema_neutral": true,
+            "sticky": false,
+            "type": "string"
+          },
+          {
+            "control_type": "checkbox",
+            "extends_schema": false,
+            "label": "Inspect",
+            "name": "inspect",
+            "ngIf": "false",
+            "optional": true,
+            "parse_output": "float_conversion",
+            "type": "number"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "control_type": "array",
+            "extends_schema": false,
+            "label": "Results",
+            "name": "results",
+            "of": "object",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Id",
+                "name": "id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "object",
+                "extends_schema": false,
+                "label": "Parent",
+                "name": "parent",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Type",
+                    "name": "type",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Page id",
+                    "name": "page_id",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "control_type": "array",
+                "extends_schema": false,
+                "label": "Title",
+                "name": "title",
+                "of": "object",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Plain text",
+                    "name": "plain_text",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              }
+            ],
+            "type": "array"
+          }
+        ],
+        "input": {
+          "input": {
+            "data": "{\"query\": \"Example database\", \"filter\": {\"property\": \"object\", \"value\": \"database\"}, \"page_size\": 20}"
+          },
+          "mnemonic": "Find the database by title",
+          "output": "[{\"name\": \"results\", \"type\": \"array\", \"optional\": true, \"control_type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"parent\", \"type\": \"object\", \"optional\": true, \"control_type\": \"object\", \"properties\": [{\"name\": \"type\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"page_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}, {\"name\": \"title\", \"type\": \"array\", \"optional\": true, \"control_type\": \"array\", \"of\": \"object\", \"properties\": [{\"name\": \"plain_text\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]}]}]",
+          "path": "v1/search",
+          "request_type": "raw",
+          "response_type": "json",
+          "verb": "post"
+        },
+        "keyword": "action",
+        "name": "__adhoc_http_action",
+        "number": 1,
+        "provider": "notion_connector_2100011294_1797617098",
+        "skip": false,
+        "unfinished": false,
+        "uuid": "search-database-001",
+        "visible_config_fields": [
+          "mnemonic",
+          "verb",
+          "path",
+          "request_type",
+          "response_type",
+          "input",
+          "input.schema",
+          "output",
+          "input.data",
+          "input.data.page_size"
+        ],
+        "wizardFinished": true
+      },
+      {
+        "as": "return_result",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "custom": true,
+        "folder": "connections",
+        "name": "Notion KB Support Email Drafter – Notion",
+        "zip_name": "connections/notion_kb_support_email_drafter_notion.connection.json"
+      },
+      "keyword": "application",
+      "provider": "notion_connector_2100011294_1797617098",
+      "skip_validation": false
+    }
+  ],
+  "description": "Searches Notion for a database by title through adhoc HTTP. The provider name is specific to a workspace. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: Notion search database",
+  "private": false,
+  "version": 1
+}

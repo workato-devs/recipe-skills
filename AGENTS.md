@@ -24,6 +24,7 @@ Match the user's request to a connector and load that skill (after the base skil
 | If the user wants to work with… | Load this skill |
 |---|---|
 | Recipe fundamentals only (triggers, control flow, datapills, formulas, API endpoints) | `skills/workato-recipes/SKILL.md` (base — always) |
+| Notion (pages, databases; community connector via adhoc HTTP) | `skills/notion-recipes/SKILL.md` |
 | Salesforce (records, SObjects, upsert, SOQL) | `skills/salesforce-recipes/SKILL.md` |
 | Slack or Workbot (slash commands, dialogs, messages) | `skills/slack-recipes/SKILL.md` |
 | Stripe (customers, payments, refunds) | `skills/stripe-recipes/SKILL.md` |
