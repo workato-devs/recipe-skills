@@ -92,6 +92,14 @@ Run the base checklist first, then [validation-checklist.md](validation-checklis
 
 ---
 
+## Templates
+
+- [templates/search-files.json](templates/search-files.json): Searches Drive files by a name fragment. The name filter matches part of a name.
+
+Every template was pushed to a Workato workspace with `wk push` and run with **Test recipe**, and it succeeded. Replace `account_id.name` and `zip_name` in `config` with the connection in your own project. Templates are callable (function) recipes that return a fixed status, so keep them as starting points and replace the return with your own result.
+
+---
+
 ## References
 
 - [lint-rules.json](lint-rules.json): valid action and trigger names

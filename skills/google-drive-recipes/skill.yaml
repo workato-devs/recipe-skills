@@ -18,6 +18,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/search-files.json
+
 patterns:
   - patterns/share-generated-files.md
 

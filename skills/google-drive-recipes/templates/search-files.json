@@ -1,0 +1,120 @@
+{
+  "code": {
+    "as": "execute_450d",
+    "block": [
+      {
+        "as": "search_file_or_folder_3db5",
+        "extended_input_schema": [],
+        "extended_output_schema": [],
+        "input": {
+          "kind": "Files",
+          "name": "skill-template",
+          "pageSize": "10"
+        },
+        "keyword": "action",
+        "name": "search_file_or_folder",
+        "number": 1,
+        "provider": "google_drive",
+        "skip": false,
+        "uuid": "search-files-001",
+        "visible_config_fields": [
+          "kind",
+          "name",
+          "pageSize"
+        ]
+      },
+      {
+        "as": "return_result_d6ed",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "folder": "connections",
+        "name": "Jira Sprint Audio Recap Eleven Labs – Google Drive",
+        "zip_name": "connections/jira_sprint_audio_recap_eleven_labs_google_drive.connection.json"
+      },
+      "keyword": "application",
+      "provider": "google_drive",
+      "skip_validation": false
+    }
+  ],
+  "description": "Searches Google Drive for files whose name contains a marker. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: Drive search files",
+  "private": false,
+  "version": 2
+}
