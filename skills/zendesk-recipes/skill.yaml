@@ -19,6 +19,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/search-tickets.json
+
 patterns:
   - patterns/ticket-queues-and-demo-data.md
 

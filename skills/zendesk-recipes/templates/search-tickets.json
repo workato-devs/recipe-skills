@@ -1,0 +1,2727 @@
+{
+  "code": {
+    "as": "execute_trigger",
+    "block": [
+      {
+        "as": "search_tickets_001",
+        "extended_input_schema": [],
+        "extended_output_schema": [
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Next page number",
+            "name": "next_page_number",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Previous page number",
+            "name": "previous_page_number",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Next page link",
+            "name": "next_page",
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Previous page link",
+            "name": "previous_page",
+            "type": "string"
+          },
+          {
+            "extends_schema": false,
+            "label": "Tickets",
+            "name": "tickets",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "text",
+                "event_title": true,
+                "extends_schema": false,
+                "label": "Ticket ID",
+                "name": "id",
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "event_title": true,
+                "extends_schema": false,
+                "hint": "Ticket topic or subject.",
+                "label": "Subject",
+                "name": "subject",
+                "type": "string"
+              },
+              {
+                "control_type": "select",
+                "extends_schema": false,
+                "hint": "The type of support ticket to create",
+                "label": "Type",
+                "name": "type",
+                "optional": true,
+                "pick_list": [
+                  [
+                    "Problem",
+                    "problem"
+                  ],
+                  [
+                    "Incident",
+                    "incident"
+                  ],
+                  [
+                    "Question",
+                    "question"
+                  ],
+                  [
+                    "Task",
+                    "task"
+                  ]
+                ],
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Allowed values are \u003cb\u003eproblem\u003c/b\u003e, \u003cb\u003eincident\u003c/b\u003e, \u003cb\u003equestion\u003c/b\u003e, \u003cb\u003etask\u003c/b\u003e.",
+                  "label": "Type",
+                  "name": "type",
+                  "optional": true,
+                  "render_input": "convert_to_downcase",
+                  "toggle_hint": "Enter custom value",
+                  "type": "string"
+                },
+                "toggle_hint": "Select from list",
+                "type": "string"
+              },
+              {
+                "control_type": "select",
+                "extends_schema": false,
+                "hint": "Ticket priority",
+                "label": "Priority",
+                "name": "priority",
+                "optional": true,
+                "pick_list": [
+                  [
+                    "Urgent",
+                    "urgent"
+                  ],
+                  [
+                    "High",
+                    "high"
+                  ],
+                  [
+                    "Normal",
+                    "normal"
+                  ],
+                  [
+                    "Low",
+                    "low"
+                  ]
+                ],
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Allowed values are \u003cb\u003eurgent\u003c/b\u003e, \u003cb\u003ehigh\u003c/b\u003e, \u003cb\u003enormal\u003c/b\u003e, \u003cb\u003elow\u003c/b\u003e.",
+                  "label": "Priority",
+                  "name": "priority",
+                  "optional": true,
+                  "render_input": "convert_to_downcase",
+                  "toggle_hint": "Enter custom value",
+                  "type": "string"
+                },
+                "toggle_hint": "Select from list",
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "hint": "ID to link this ticket to external records.",
+                "label": "External ID",
+                "name": "external_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "select",
+                "extends_schema": false,
+                "hint": "Ticket status",
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "pick_list": [
+                  [
+                    "New",
+                    "new"
+                  ],
+                  [
+                    "Open",
+                    "open"
+                  ],
+                  [
+                    "Pending",
+                    "pending"
+                  ],
+                  [
+                    "Hold",
+                    "hold"
+                  ],
+                  [
+                    "Solved",
+                    "solved"
+                  ],
+                  [
+                    "Closed",
+                    "closed"
+                  ]
+                ],
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Allowed values are \u003cb\u003eopen\u003c/b\u003e, \u003cb\u003epending\u003c/b\u003e, \u003cb\u003ehold\u003c/b\u003e, \u003cb\u003esolved\u003c/b\u003e, \u003cb\u003eclosed\u003c/b\u003e.",
+                  "label": "Status",
+                  "name": "status",
+                  "optional": true,
+                  "render_input": "convert_to_downcase",
+                  "toggle_hint": "Enter custom value",
+                  "type": "string"
+                },
+                "toggle_hint": "Select from list",
+                "type": "string"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(id)",
+                "foreign_key": "user",
+                "hint": "Defaults to user who requested the ticket if left empty.",
+                "join_point_label": "Requester",
+                "label": "Requester ID",
+                "name": "requester_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Defaults to user who requested the ticket if left empty.",
+                  "label": "Requester name",
+                  "name": "requester_name",
+                  "optional": true,
+                  "toggle_hint": "Look up by name",
+                  "toggle_to_primary_hint": "Set by ID",
+                  "toggle_to_secondary_hint": "Look up by name",
+                  "type": "string"
+                },
+                "toggle_hint": "Set by ID",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(requester_id\u003eid)",
+                "join_point": true,
+                "label": "Requester",
+                "name": "get_user_by_id+requester_id",
+                "type": "object"
+              },
+              {
+                "control_type": "integer",
+                "extends_schema": false,
+                "hint": "The ID of the brand to be associated with the ticket. This feature is available only for Zendesk enterprise subscription.",
+                "label": "Brand ID",
+                "name": "brand_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "select",
+                  "hint": "Select the brand to be associated with the ticket. This feature is available only for Zendesk enterprise subscription.",
+                  "label": "Brand ID",
+                  "name": "brand_id",
+                  "optional": true,
+                  "pick_list": "brands",
+                  "toggle_hint": "Select Brand name",
+                  "toggle_to_primary_hint": "Enter Brand ID",
+                  "toggle_to_secondary_hint": "Select Brand name",
+                  "type": "string"
+                },
+                "toggle_hint": "Enter Brand ID",
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(id)",
+                "foreign_key": "user",
+                "hint": "Defaults to user who submitted the ticket if left empty",
+                "join_point_label": "Submitter",
+                "label": "Submitter ID",
+                "name": "submitter_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Defaults to user who submitted the ticket if left empty.",
+                  "label": "Submitter name",
+                  "name": "submitter_name",
+                  "optional": true,
+                  "toggle_hint": "Look up by name",
+                  "toggle_to_primary_hint": "Set by ID",
+                  "toggle_to_secondary_hint": "Look up by name",
+                  "type": "string"
+                },
+                "toggle_hint": "Set by ID",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(submitter_id\u003eid)",
+                "join_point": true,
+                "label": "Submitter",
+                "name": "get_user_by_id+submitter_id",
+                "type": "object"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(id)",
+                "foreign_key": "user",
+                "join_point_label": "Assignee",
+                "label": "Assignee ID",
+                "name": "assignee_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "label": "Assignee name",
+                  "name": "assignee_name",
+                  "optional": true,
+                  "toggle_hint": "Look up by name",
+                  "toggle_to_primary_hint": "Set by ID",
+                  "toggle_to_secondary_hint": "Look up by name",
+                  "type": "string"
+                },
+                "toggle_hint": "Set by ID",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "fetch_with": "get_user_by_id(assignee_id\u003eid)",
+                "join_point": true,
+                "label": "Assignee",
+                "name": "get_user_by_id+assignee_id",
+                "type": "object"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "fetch_with": "get_organization_by_id(id)",
+                "foreign_key": "organization",
+                "hint": "Defaults to the organization requester belongs to if left empty",
+                "join_point_label": "Organization",
+                "label": "Organization ID",
+                "name": "organization_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Defaults to the organization requester belongs to if left empty.",
+                  "label": "Organization name",
+                  "name": "organization_name",
+                  "optional": true,
+                  "toggle_hint": "Look up by name",
+                  "toggle_to_primary_hint": "Set by ID",
+                  "toggle_to_secondary_hint": "Look up by name",
+                  "type": "string"
+                },
+                "toggle_hint": "Set by ID",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "fetch_with": "get_organization_by_id(organization_id\u003eid)",
+                "join_point": true,
+                "label": "Organization",
+                "name": "get_organization_by_id+organization_id",
+                "type": "object"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "hint": "Defaults to the group the ticket is assigned to if left empty.",
+                "label": "Group ID",
+                "name": "group_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "hint": "Defaults to the group the ticket is assigned to if left empty.",
+                  "label": "Group name",
+                  "name": "group_name",
+                  "optional": true,
+                  "toggle_hint": "Look up by name",
+                  "toggle_to_primary_hint": "Set by ID",
+                  "toggle_to_secondary_hint": "Look up by name",
+                  "type": "string"
+                },
+                "toggle_hint": "Set by ID",
+                "type": "integer"
+              },
+              {
+                "control_type": "integer",
+                "extended": true,
+                "extends_schema": false,
+                "hint": "Forum topic that ticket originated from, if any.",
+                "label": "Forum topic ID",
+                "name": "forum_topic_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "extended": true,
+                "extends_schema": false,
+                "hint": "Email address that received the ticket, if any.",
+                "label": "Recipient email address",
+                "name": "recipient",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "checkbox",
+                "extended": true,
+                "extends_schema": false,
+                "hint": "Yes if ticket is marked as a problem, No if not. Defaults to No if left empty.",
+                "label": "Has incidents",
+                "name": "has_incidents",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "extended": true,
+                  "hint": "Yes if ticket is marked as a problem, No if not. Defaults to No if left empty.",
+                  "label": "Has incidents",
+                  "name": "has_incidents",
+                  "optional": true,
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              },
+              {
+                "control_type": "date",
+                "extended": true,
+                "extends_schema": false,
+                "hint": "Tickets of type Task will have a due date.",
+                "label": "Due at",
+                "name": "due_at",
+                "optional": true,
+                "parse_output": "parse_iso8601_date",
+                "render_input": "render_iso8601_date",
+                "type": "date_time"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "hint": "Comma separated list of tags. For eg. enterprise, important.",
+                "label": "Tags",
+                "name": "tags_string",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Tags list",
+                "name": "tags",
+                "of": "string",
+                "optional": true,
+                "type": "array"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Ticket form ID",
+                "name": "ticket_form_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "label": "Satisfaction rating",
+                "name": "satisfaction_rating",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "ID",
+                    "name": "id",
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Score",
+                    "name": "score",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Comment",
+                    "name": "comment",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "extends_schema": false,
+                "label": "Via",
+                "name": "via",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Channel",
+                    "name": "channel",
+                    "type": "string"
+                  },
+                  {
+                    "extends_schema": false,
+                    "label": "Source",
+                    "name": "source",
+                    "properties": [
+                      {
+                        "extends_schema": false,
+                        "label": "From",
+                        "name": "from",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Address",
+                            "name": "address",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Name",
+                            "name": "name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Ticket ID",
+                            "name": "ticket_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Subject",
+                            "name": "subject",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Title",
+                            "name": "title",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Topic ID",
+                            "name": "topic_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Topic name",
+                            "name": "topic_name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Profile URL",
+                            "name": "profile_url",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Username",
+                            "name": "username",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Phone",
+                            "name": "phone",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Formatted phone",
+                            "name": "formatted_phone",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Facebook ID",
+                            "name": "facebook_id",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "extends_schema": false,
+                        "label": "To",
+                        "name": "to",
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Address",
+                            "name": "address",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Name",
+                            "name": "name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Ticket ID",
+                            "name": "ticket_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Subject",
+                            "name": "subject",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Title",
+                            "name": "title",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Topic ID",
+                            "name": "topic_id",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Topic name",
+                            "name": "topic_name",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Profile URL",
+                            "name": "profile_url",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Username",
+                            "name": "username",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Phone",
+                            "name": "phone",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Formatted phone",
+                            "name": "formatted_phone",
+                            "type": "string"
+                          },
+                          {
+                            "control_type": "text",
+                            "extends_schema": false,
+                            "label": "Facebook ID",
+                            "name": "facebook_id",
+                            "type": "string"
+                          }
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "control_type": "text",
+                        "extends_schema": false,
+                        "label": "Rel",
+                        "name": "rel",
+                        "type": "string"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Description",
+                "name": "description",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "url",
+                "extends_schema": false,
+                "label": "Ticket URL",
+                "name": "url",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "control_type": "date_time",
+                "extends_schema": false,
+                "label": "Date created",
+                "name": "created_at",
+                "optional": true,
+                "parse_output": "convert_date_time",
+                "render_input": "convert_date_time",
+                "type": "date_time"
+              },
+              {
+                "control_type": "date_time",
+                "extends_schema": false,
+                "label": "Date updated",
+                "name": "updated_at",
+                "optional": true,
+                "parse_output": "convert_date_time",
+                "render_input": "convert_date_time",
+                "type": "date_time"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "hint": "The dynamic content placeholder, if present, or the \u003cb\u003eSubject\u003c/b\u003e value, if not.",
+                "label": "Raw subject",
+                "name": "raw_subject",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "extends_schema": false,
+                "label": "Collaborator IDs",
+                "name": "collaborator_ids",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "extends_schema": false,
+                "label": "Follower IDs",
+                "name": "follower_ids",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "extends_schema": false,
+                "label": "Email CC IDs",
+                "name": "email_cc_ids",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "integer",
+                "extends_schema": false,
+                "label": "Problem ID",
+                "name": "problem_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "control_type": "checkbox",
+                "extends_schema": false,
+                "label": "Is public",
+                "name": "is_public",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "label": "Is public",
+                  "name": "is_public",
+                  "optional": true,
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              },
+              {
+                "extends_schema": false,
+                "label": "Sharing agreement IDs",
+                "name": "sharing_agreement_ids",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "extends_schema": false,
+                "label": "Fields",
+                "name": "fields",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "ID",
+                    "name": "id",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "extends_schema": false,
+                "label": "Followup IDs",
+                "name": "followup_ids",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "integer",
+                    "extends_schema": false,
+                    "label": "Value",
+                    "name": "value",
+                    "optional": true,
+                    "parse_output": "integer_conversion",
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "control_type": "integer",
+                "extends_schema": false,
+                "label": "Generated timestamp",
+                "name": "generated_timestamp",
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "control_type": "checkbox",
+                "extends_schema": false,
+                "label": "Allow channelback",
+                "name": "allow_channelback",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "label": "Allow channelback",
+                  "name": "allow_channelback",
+                  "optional": true,
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "extends_schema": false,
+                "label": "Allow attachments",
+                "name": "allow_attachments",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "label": "Allow attachments",
+                  "name": "allow_attachments",
+                  "optional": true,
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              },
+              {
+                "control_type": "checkbox",
+                "extends_schema": false,
+                "label": "From messaging channel",
+                "name": "from_messaging_channel",
+                "optional": true,
+                "parse_output": "boolean_conversion",
+                "render_input": "boolean_conversion",
+                "toggle_field": {
+                  "control_type": "text",
+                  "label": "From messaging channel",
+                  "name": "from_messaging_channel",
+                  "optional": true,
+                  "toggle_hint": "Use custom value",
+                  "type": "boolean"
+                },
+                "toggle_hint": "Select from option list",
+                "type": "boolean"
+              },
+              {
+                "control_type": "integer",
+                "extends_schema": false,
+                "label": "Custom Status ID",
+                "name": "custom_status_id",
+                "optional": true,
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Encoded ID",
+                "name": "encoded_id",
+                "optional": true,
+                "type": "string"
+              },
+              {
+                "extends_schema": false,
+                "label": "Ticket custom fields",
+                "name": "custom_fields",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729692393364,
+                    "extends_schema": false,
+                    "hint": "Request ticket status",
+                    "label": "Ticket status",
+                    "name": "field_56729692393364",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729694334740,
+                    "extends_schema": false,
+                    "label": "Recipe or Job Run ID",
+                    "name": "field_56729694334740",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729708899092,
+                    "extends_schema": false,
+                    "hint": "Identifies whether a ticket was resolved automatically or with agent assistance.",
+                    "label": "Resolution type",
+                    "name": "field_standard::resolution_type",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Automated",
+                        "zd_automated_resolution"
+                      ],
+                      [
+                        "Assisted",
+                        "zd_assisted_resolution"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729708899092,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Resolution type",
+                      "name": "field_standard::resolution_type",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729708900116,
+                    "extends_schema": false,
+                    "hint": "Identifies in which channel group the ticket resolution happened.",
+                    "label": "Channel group",
+                    "name": "field_standard::resolution_channel_group",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Digital",
+                        "zd_channel_group_digital"
+                      ],
+                      [
+                        "Voice",
+                        "zd_channel_group_voice"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729708900116,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Channel group",
+                      "name": "field_standard::resolution_channel_group",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729708902804,
+                    "extends_schema": false,
+                    "hint": "The tier that a resolution was grouped into",
+                    "label": "Resolution tier",
+                    "name": "field_standard::resolution_tier",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Non-automated",
+                        "zd_resolution_tier_non_automated"
+                      ],
+                      [
+                        "Assisted escalation",
+                        "zd_resolution_tier_assisted_escalation"
+                      ],
+                      [
+                        "Contained resolution",
+                        "zd_resolution_tier_contained_resolution"
+                      ],
+                      [
+                        "Verified resolution",
+                        "zd_resolution_tier_core_resolution"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729708902804,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Resolution tier",
+                      "name": "field_standard::resolution_tier",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729708910612,
+                    "extends_schema": false,
+                    "hint": "The unique ID for multi-recipient emails",
+                    "label": "Multi-recipient email ID",
+                    "name": "field_standard::multi_recipient_email_tickets",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "checkbox",
+                    "custom": true,
+                    "custom_field_id": 56729709074068,
+                    "extends_schema": false,
+                    "hint": "Pause messaging reminders",
+                    "label": "Pause messaging reminders",
+                    "name": "field_standard::pause_messaging_inactivity_reminders",
+                    "optional": true,
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729709074068,
+                      "hint": "Pause messaging reminders",
+                      "label": "Pause messaging reminders",
+                      "name": "field_standard::pause_messaging_inactivity_reminders",
+                      "optional": true,
+                      "parse_output": null,
+                      "render_input": null,
+                      "toggle_hint": "Use custom value",
+                      "type": "boolean"
+                    },
+                    "toggle_hint": "Select from option list",
+                    "type": "boolean"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729716278420,
+                    "extends_schema": false,
+                    "hint": "Approval status",
+                    "label": "Approval status",
+                    "name": "field_standard::approval_workflow_status",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Pending",
+                        "zd_es_approval_pending"
+                      ],
+                      [
+                        "Approved",
+                        "zd_es_approval_approved"
+                      ],
+                      [
+                        "Rejected",
+                        "zd_es_approval_rejected"
+                      ],
+                      [
+                        "Withdrawn",
+                        "zd_es_approval_withdrawn"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729716278420,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Approval status",
+                      "name": "field_standard::approval_workflow_status",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729716364948,
+                    "extends_schema": false,
+                    "hint": "Sentiment confidence of the ticket conversation between the agent and the end user.",
+                    "label": "Sentiment confidence",
+                    "name": "field_standard::intelligent_triage_sentiment_confidence",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Low",
+                        "sentiment_confidence__low"
+                      ],
+                      [
+                        "Medium",
+                        "sentiment_confidence__medium"
+                      ],
+                      [
+                        "High",
+                        "sentiment_confidence__high"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729716364948,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Sentiment confidence",
+                      "name": "field_standard::intelligent_triage_sentiment_confidence",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729716398356,
+                    "extends_schema": false,
+                    "hint": "Language confidence of the ticket conversation between the agent and the end user.",
+                    "label": "Language confidence",
+                    "name": "field_standard::intelligent_triage_language_confidence",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Low",
+                        "language_confidence__low"
+                      ],
+                      [
+                        "Medium",
+                        "language_confidence__medium"
+                      ],
+                      [
+                        "High",
+                        "language_confidence__high"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729716398356,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Language confidence",
+                      "name": "field_standard::intelligent_triage_language_confidence",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729717641492,
+                    "extends_schema": false,
+                    "label": "Workato Workspace ID",
+                    "name": "field_56729717641492",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729724454548,
+                    "extends_schema": false,
+                    "hint": "Summary of the ticket conversation between the agent and the end user.",
+                    "label": "Summary",
+                    "name": "field_standard::ticket_summary",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729724455444,
+                    "extends_schema": false,
+                    "hint": "Agent ID that generated the summary.",
+                    "label": "Summary agent ID",
+                    "name": "field_standard::ticket_summary_agent_id",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729724456084,
+                    "extends_schema": false,
+                    "hint": "Date and time of the summary with the following format 'yyyy-MM-dd HH:mm:ss UTC'.",
+                    "label": "Summary date and time",
+                    "name": "field_standard::ticket_summary_datetime",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "custom": true,
+                    "custom_field_id": 56729724456980,
+                    "extends_schema": false,
+                    "hint": "Locale of the summary with format 'en-US', 'fr-FR', etc.",
+                    "label": "Summary locale",
+                    "name": "field_standard::ticket_summary_locale",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729724990356,
+                    "extends_schema": false,
+                    "hint": "Topic of the ticket conversation between the agent and the end user.",
+                    "label": "Topic",
+                    "name": "field_standard::intelligent_triage_intent",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Account::Account activation::Account verification status",
+                        "topic__account__activation__waiting"
+                      ],
+                      [
+                        "Account::Account data restrictions::Close or delete account",
+                        "topic__account__data_restrictions__delete_account"
+                      ],
+                      [
+                        "Account::Account data restrictions::Delete data",
+                        "topic__account__data_restrictions__delete_data"
+                      ],
+                      [
+                        "Account::New account::Create new account",
+                        "topic__account__new__creating"
+                      ],
+                      [
+                        "Account::New account::Signup issue",
+                        "topic__account__new__signup_issue"
+                      ],
+                      [
+                        "Account::Account update::Change post address",
+                        "topic__account__update__address_for_post"
+                      ],
+                      [
+                        "Account::Account update::Change email address",
+                        "topic__account__update__email"
+                      ],
+                      [
+                        "Account::Account update::Change name",
+                        "topic__account__update__name"
+                      ],
+                      [
+                        "Account::Account update::Change phone number",
+                        "topic__account__update__phone"
+                      ],
+                      [
+                        "Account::Account verification::Unable to verify account",
+                        "topic__account__verification__unable_to_verify"
+                      ],
+                      [
+                        "Billing::Billing checkout::Payment or checkout issue",
+                        "topic__billing__checkout__issue"
+                      ],
+                      [
+                        "Billing::Billing checkout::Payment not recognized",
+                        "topic__billing__checkout__payment_not_recognized"
+                      ],
+                      [
+                        "Billing::Discount::Apply promo code, discount or gift card",
+                        "topic__billing__discount__apply_promo_code_discount_or_gift_card"
+                      ],
+                      [
+                        "Billing::Discount::Unable to apply promo code, discount, gift card",
+                        "topic__billing__discount__cant_apply_promo_code_discount_or_gift_card"
+                      ],
+                      [
+                        "Billing::Discount::Didn't receive gift card or credit",
+                        "topic__billing__discount__didnt_get_gift_card_or_credit"
+                      ],
+                      [
+                        "Billing::Discount::Request discount or price match",
+                        "topic__billing__discount__request"
+                      ],
+                      [
+                        "Billing::Discount::Request new promo code",
+                        "topic__billing__discount__request_new_promo_code"
+                      ],
+                      [
+                        "Billing::Billing documentation::Sending proof of payment",
+                        "topic__billing__documentation__sending_proof_of_payment"
+                      ],
+                      [
+                        "Billing::Billing documentation::Sending transaction history or running balance report",
+                        "topic__billing__documentation__statement_report"
+                      ],
+                      [
+                        "Billing::Invoice::Request invoice or receipt",
+                        "topic__billing__invoice__request"
+                      ],
+                      [
+                        "Billing::Invoice::Sending or submitting invoice",
+                        "topic__billing__invoice__submission"
+                      ],
+                      [
+                        "Billing::Invoice::Change invoice or receipt data",
+                        "topic__billing__invoice__update_data"
+                      ],
+                      [
+                        "Billing::Payment change::Cancel payment",
+                        "topic__billing__payment_change__cancel_payment"
+                      ],
+                      [
+                        "Billing::Payment change::Change payment info or method",
+                        "topic__billing__payment_change__method"
+                      ],
+                      [
+                        "Billing::Payment information::Chargeback",
+                        "topic__billing__payment_info__chargeback"
+                      ],
+                      [
+                        "Billing::Payment information::Accepted payment methods",
+                        "topic__billing__payment_info__how_can_i_pay"
+                      ],
+                      [
+                        "Billing::Payment information::Request for payment confirmation",
+                        "topic__billing__payment_info__request_confirmation"
+                      ],
+                      [
+                        "Billing::Price clarification::Price is different than expected",
+                        "topic__billing__price_clarification__which_price"
+                      ],
+                      [
+                        "Billing::Refund::Refund request",
+                        "topic__billing__refund__request"
+                      ],
+                      [
+                        "Billing::Refund::Refund via specific channel",
+                        "topic__billing__refund__request_refund_channel"
+                      ],
+                      [
+                        "Billing::Refund::Waiting for refund",
+                        "topic__billing__refund__waiting"
+                      ],
+                      [
+                        "Billing::Refund::Incorrect refund amount",
+                        "topic__billing__refund__wrong_amount"
+                      ],
+                      [
+                        "Billing::Subscription cancel::Cancel subscription",
+                        "topic__billing__subscription_cancel__request"
+                      ],
+                      [
+                        "Billing::Wrong charge::Incorrect amount charged",
+                        "topic__billing__wrong__charge"
+                      ],
+                      [
+                        "Billing::Wrong charge::Unexpected charge question",
+                        "topic__billing__wrong__why_charged"
+                      ],
+                      [
+                        "Misc::Communications::Unsubscribe from communications",
+                        "topic__misc__communication__unsubscribe"
+                      ],
+                      [
+                        "Misc::Contact::Contact request",
+                        "topic__misc__contact__request_contact"
+                      ],
+                      [
+                        "Misc::Contact::Request phone call with agent",
+                        "topic__misc__contact__talk_to_agent_over_phone"
+                      ],
+                      [
+                        "Misc::Contact::Request to contact specific person or role",
+                        "topic__misc__contact__want_to_contact_this_person"
+                      ],
+                      [
+                        "Misc::Feedback::Complaint",
+                        "topic__misc__feedback__complaint"
+                      ],
+                      [
+                        "Misc::Feedback::Customer satisfaction survey",
+                        "topic__misc__feedback__customer_satisfaction_survey"
+                      ],
+                      [
+                        "Misc::Feedback::Negative service feedback",
+                        "topic__misc__feedback__negative"
+                      ],
+                      [
+                        "Misc::Feedback::Positive service feedback",
+                        "topic__misc__feedback__positive"
+                      ],
+                      [
+                        "Misc::Feedback::Suggestion",
+                        "topic__misc__feedback__suggestion"
+                      ],
+                      [
+                        "Misc::Image::Image of product with problem",
+                        "topic__misc__image__product_issue"
+                      ],
+                      [
+                        "Misc::Intellectual property::Copyright infringement",
+                        "topic__misc__intellectual_property__copyright_infringement"
+                      ],
+                      [
+                        "Misc::Job application::Job application",
+                        "topic__misc__job_application__new"
+                      ],
+                      [
+                        "Misc::Unable to receive message::Out-of-office reply",
+                        "topic__misc__not_received__out_of_office"
+                      ],
+                      [
+                        "Misc::Received message::Confirm if this is a legitimate message",
+                        "topic__misc__received__confirm_if_legitimate_message"
+                      ],
+                      [
+                        "Misc::Received message::Contact acknowledgement",
+                        "topic__misc__received__contact_acknowledgement"
+                      ],
+                      [
+                        "Misc::Received message::New voicemail message",
+                        "topic__misc__received__new_voicemail"
+                      ],
+                      [
+                        "Misc::Received message::Received communication intended for someone else",
+                        "topic__misc__received__received_communication_intended_for_someone_else"
+                      ],
+                      [
+                        "Misc::Thanks::Thank you",
+                        "topic__misc__thanks__thanks"
+                      ],
+                      [
+                        "Misc::Unsolicited::Event invitation",
+                        "topic__misc__unsolicited__event_invitation"
+                      ],
+                      [
+                        "Misc::Unsolicited::Marketing campaign or newsletter",
+                        "topic__misc__unsolicited__marketing_or_newsletter"
+                      ],
+                      [
+                        "Misc::Unsolicited::Spam",
+                        "topic__misc__unsolicited__spam"
+                      ],
+                      [
+                        "Misc::Video::Video of product with problem",
+                        "topic__misc__video__product_issue"
+                      ],
+                      [
+                        "Order::Order availability::Do you sell this product",
+                        "topic__order__availability__do_you_sell_this_product"
+                      ],
+                      [
+                        "Order::Order availability::Product stock availability",
+                        "topic__order__availability__stock"
+                      ],
+                      [
+                        "Order::Order cancelation::Cancel order",
+                        "topic__order__cancellation__cancel"
+                      ],
+                      [
+                        "Order::Order cancelation::Reason for order cancellation",
+                        "topic__order__cancellation__why_cancelled"
+                      ],
+                      [
+                        "Order::Delivery information::Where do you ship to",
+                        "topic__order__delivery_info__where_do_you_ship_to"
+                      ],
+                      [
+                        "Order::Order documentation::Sending order confirmation",
+                        "topic__order__documentation__sending_order_confirmation"
+                      ],
+                      [
+                        "Order::Place new order::Place new order or how to place order",
+                        "topic__order__new__place"
+                      ],
+                      [
+                        "Order::Place new order::Quote request",
+                        "topic__order__new__quote_request"
+                      ],
+                      [
+                        "Order::Order not delivered::Order delivery is late",
+                        "topic__order__not_delivered__late"
+                      ],
+                      [
+                        "Order::Order not delivered::Order not delivered",
+                        "topic__order__not_delivered__not_delivered"
+                      ],
+                      [
+                        "Order::Order not delivered::Order returned to sender",
+                        "topic__order__not_delivered__returned_to_sender"
+                      ],
+                      [
+                        "Order::Product choice::Which product to buy",
+                        "topic__order__product_choice__which_product"
+                      ],
+                      [
+                        "Order::Product details::Request product details",
+                        "topic__order__product_details__details"
+                      ],
+                      [
+                        "Order::Product issue::Claim details request",
+                        "topic__order__product_issue__additional_claim_details_request"
+                      ],
+                      [
+                        "Order::Product issue::Received item has problem or damage",
+                        "topic__order__product_issue__damaged_on_arrival"
+                      ],
+                      [
+                        "Order::Product issue::Replace damaged or defective product",
+                        "topic__order__product_issue__need_replacement"
+                      ],
+                      [
+                        "Order::Product issue::Product not working as expected",
+                        "topic__order__product_issue__not_working_as_expected"
+                      ],
+                      [
+                        "Order::Product usage::Product instructions",
+                        "topic__order__product_usage__how_to_use"
+                      ],
+                      [
+                        "Order::Order return::What is the return policy",
+                        "topic__order__return__policy"
+                      ],
+                      [
+                        "Order::Order return::Send return label",
+                        "topic__order__return__request_return_label"
+                      ],
+                      [
+                        "Order::Order return::Return status",
+                        "topic__order__return__status"
+                      ],
+                      [
+                        "Order::Order return::Exchange items",
+                        "topic__order__return__want_exchange"
+                      ],
+                      [
+                        "Order::Order return::Return order",
+                        "topic__order__return__want_return"
+                      ],
+                      [
+                        "Order::Order status::Unable to find or view order",
+                        "topic__order__status__cant_find_order"
+                      ],
+                      [
+                        "Order::Order status::Tracking information",
+                        "topic__order__status__how_to_track"
+                      ],
+                      [
+                        "Order::Order status::Shipping status",
+                        "topic__order__status__what_is_status"
+                      ],
+                      [
+                        "Order::Order status::When will order arrive",
+                        "topic__order__status__when_arrive"
+                      ],
+                      [
+                        "Order::Order status::When will order be shipped",
+                        "topic__order__status__when_is_shipped"
+                      ],
+                      [
+                        "Order::Order update::Change or specify delivery date",
+                        "topic__order__update__delivery_date"
+                      ],
+                      [
+                        "Order::Order update::Deliver with drop-off instructions",
+                        "topic__order__update__dropoff_instructions"
+                      ],
+                      [
+                        "Order::Order update::Change items or quantity",
+                        "topic__order__update__items"
+                      ],
+                      [
+                        "Order::Order update::Send order again",
+                        "topic__order__update__request_to_send_again"
+                      ],
+                      [
+                        "Order::Order update::Change shipping address",
+                        "topic__order__update__ship_address"
+                      ],
+                      [
+                        "Order::Wrong delivery::Delivered to incorrect address",
+                        "topic__order__wrong_delivery__address"
+                      ],
+                      [
+                        "Order::Wrong product::Item missing from order",
+                        "topic__order__wrong_product__missing_item"
+                      ],
+                      [
+                        "Order::Wrong product::Received wrong item or size",
+                        "topic__order__wrong_product__wrong_item"
+                      ],
+                      [
+                        "Service::Appointment::Appointment confirmation",
+                        "topic__service__appointment__confirmation"
+                      ],
+                      [
+                        "Service::Appointment::Schedule appointment",
+                        "topic__service__appointment__new"
+                      ],
+                      [
+                        "Service::Service information::Available services",
+                        "topic__service__info__do_you_provide_this_service"
+                      ],
+                      [
+                        "Software::Software connection::Connection issue",
+                        "topic__software__connection__issue"
+                      ],
+                      [
+                        "Software::Feature feedback::Feature not working",
+                        "topic__software__feature_feedback__not_working"
+                      ],
+                      [
+                        "Software::Feature missing::Unable to find feature",
+                        "topic__software__feature_missing__cant_find"
+                      ],
+                      [
+                        "Software::Software information::Question about functionality",
+                        "topic__software__info__does_software_do"
+                      ],
+                      [
+                        "Software::Software information::Software usage instructions",
+                        "topic__software__info__how_to_use"
+                      ],
+                      [
+                        "Software::Generic error::Software error",
+                        "topic__software__issue_generic__error"
+                      ],
+                      [
+                        "Software::Login issues::Unable to login",
+                        "topic__software__login_issues__cant_login"
+                      ],
+                      [
+                        "Software::Login issues::ID or email address not recognized",
+                        "topic__software__login_issues__id_not_recognized"
+                      ],
+                      [
+                        "Software::Login issues::Unable to reset password",
+                        "topic__software__login_issues__password_cant_reset"
+                      ],
+                      [
+                        "Software::Login issues::Forgot password",
+                        "topic__software__login_issues__password_forgot"
+                      ],
+                      [
+                        "Software::Login issues::Reset password",
+                        "topic__software__login_issues__password_request_reset"
+                      ],
+                      [
+                        "Software::Notifications::Login from new device",
+                        "topic__software__notifications__login_from_new_device"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729724990356,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Topic",
+                      "name": "field_standard::intelligent_triage_intent",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729724995348,
+                    "extends_schema": false,
+                    "hint": "Topic confidence of the ticket conversation between the agent and the end user.",
+                    "label": "Topic confidence",
+                    "name": "field_standard::intelligent_triage_intent_confidence",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Low",
+                        "topic_confidence__low"
+                      ],
+                      [
+                        "Medium",
+                        "topic_confidence__medium"
+                      ],
+                      [
+                        "High",
+                        "topic_confidence__high"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729724995348,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Topic confidence",
+                      "name": "field_standard::intelligent_triage_intent_confidence",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729725004948,
+                    "extends_schema": false,
+                    "hint": "Sentiment of the ticket conversation between the agent and the end user.",
+                    "label": "Sentiment",
+                    "name": "field_standard::intelligent_triage_sentiment",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Very positive",
+                        "sentiment__very_positive"
+                      ],
+                      [
+                        "Positive",
+                        "sentiment__positive"
+                      ],
+                      [
+                        "Neutral",
+                        "sentiment__neutral"
+                      ],
+                      [
+                        "Negative",
+                        "sentiment__negative"
+                      ],
+                      [
+                        "Very negative",
+                        "sentiment__very_negative"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729725004948,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Sentiment",
+                      "name": "field_standard::intelligent_triage_sentiment",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729725017236,
+                    "extends_schema": false,
+                    "hint": "Language of the ticket conversation between the agent and the end user.",
+                    "label": "Language",
+                    "name": "field_standard::intelligent_triage_language",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Afrikaans",
+                        "language__af"
+                      ],
+                      [
+                        "Albanian",
+                        "language__sq"
+                      ],
+                      [
+                        "Amharic",
+                        "language__am"
+                      ],
+                      [
+                        "Arabic",
+                        "language__ar"
+                      ],
+                      [
+                        "Aragonese",
+                        "language__an"
+                      ],
+                      [
+                        "Armenian",
+                        "language__hy"
+                      ],
+                      [
+                        "Assamese",
+                        "language__as"
+                      ],
+                      [
+                        "Asturian",
+                        "language__ast"
+                      ],
+                      [
+                        "Avaric",
+                        "language__av"
+                      ],
+                      [
+                        "Azerbaijani",
+                        "language__az"
+                      ],
+                      [
+                        "Bangla",
+                        "language__bn"
+                      ],
+                      [
+                        "Bashkir",
+                        "language__ba"
+                      ],
+                      [
+                        "Basque",
+                        "language__eu"
+                      ],
+                      [
+                        "Bavarian",
+                        "language__bar"
+                      ],
+                      [
+                        "Belarusian",
+                        "language__be"
+                      ],
+                      [
+                        "Bhojpuri",
+                        "language__bh"
+                      ],
+                      [
+                        "Bikol",
+                        "language__bcl"
+                      ],
+                      [
+                        "Bishnupriya",
+                        "language__bpy"
+                      ],
+                      [
+                        "Bosnian",
+                        "language__bs"
+                      ],
+                      [
+                        "Breton",
+                        "language__br"
+                      ],
+                      [
+                        "Bulgarian",
+                        "language__bg"
+                      ],
+                      [
+                        "Buriat",
+                        "language__bxr"
+                      ],
+                      [
+                        "Burmese",
+                        "language__my"
+                      ],
+                      [
+                        "Cantonese",
+                        "language__yue"
+                      ],
+                      [
+                        "Catalan",
+                        "language__ca"
+                      ],
+                      [
+                        "Cebuano",
+                        "language__ceb"
+                      ],
+                      [
+                        "Central kurdish",
+                        "language__ckb"
+                      ],
+                      [
+                        "Chechen",
+                        "language__ce"
+                      ],
+                      [
+                        "Chinese",
+                        "language__zh"
+                      ],
+                      [
+                        "Chuvash",
+                        "language__cv"
+                      ],
+                      [
+                        "Cornish",
+                        "language__kw"
+                      ],
+                      [
+                        "Corsican",
+                        "language__co"
+                      ],
+                      [
+                        "Croatian",
+                        "language__hr"
+                      ],
+                      [
+                        "Czech",
+                        "language__cs"
+                      ],
+                      [
+                        "Danish",
+                        "language__da"
+                      ],
+                      [
+                        "Divehi",
+                        "language__dv"
+                      ],
+                      [
+                        "Dutch",
+                        "language__nl"
+                      ],
+                      [
+                        "Egyptian arabic",
+                        "language__arz"
+                      ],
+                      [
+                        "English",
+                        "language__en"
+                      ],
+                      [
+                        "Erzya",
+                        "language__myv"
+                      ],
+                      [
+                        "Esperanto",
+                        "language__eo"
+                      ],
+                      [
+                        "Estonian",
+                        "language__et"
+                      ],
+                      [
+                        "Fiji hindi",
+                        "language__hif"
+                      ],
+                      [
+                        "Finnish",
+                        "language__fi"
+                      ],
+                      [
+                        "French",
+                        "language__fr"
+                      ],
+                      [
+                        "Galician",
+                        "language__gl"
+                      ],
+                      [
+                        "Georgian",
+                        "language__ka"
+                      ],
+                      [
+                        "German",
+                        "language__de"
+                      ],
+                      [
+                        "Goan konkani",
+                        "language__gom"
+                      ],
+                      [
+                        "Greek",
+                        "language__el"
+                      ],
+                      [
+                        "Guarani",
+                        "language__gn"
+                      ],
+                      [
+                        "Gujarati",
+                        "language__gu"
+                      ],
+                      [
+                        "Haitian creole",
+                        "language__ht"
+                      ],
+                      [
+                        "Hebrew",
+                        "language__he"
+                      ],
+                      [
+                        "Hindi",
+                        "language__hi"
+                      ],
+                      [
+                        "Hungarian",
+                        "language__hu"
+                      ],
+                      [
+                        "Icelandic",
+                        "language__is"
+                      ],
+                      [
+                        "Ido",
+                        "language__io"
+                      ],
+                      [
+                        "Iloko",
+                        "language__ilo"
+                      ],
+                      [
+                        "Indonesian",
+                        "language__id"
+                      ],
+                      [
+                        "Interlingua",
+                        "language__ia"
+                      ],
+                      [
+                        "Interlingue",
+                        "language__ie"
+                      ],
+                      [
+                        "Irish",
+                        "language__ga"
+                      ],
+                      [
+                        "Italian",
+                        "language__it"
+                      ],
+                      [
+                        "Japanese",
+                        "language__ja"
+                      ],
+                      [
+                        "Javanese",
+                        "language__jv"
+                      ],
+                      [
+                        "Kalmyk",
+                        "language__xal"
+                      ],
+                      [
+                        "Kannada",
+                        "language__kn"
+                      ],
+                      [
+                        "Karachay-balkar",
+                        "language__krc"
+                      ],
+                      [
+                        "Kazakh",
+                        "language__kk"
+                      ],
+                      [
+                        "Khmer",
+                        "language__km"
+                      ],
+                      [
+                        "Komi",
+                        "language__kv"
+                      ],
+                      [
+                        "Korean",
+                        "language__ko"
+                      ],
+                      [
+                        "Kurdish",
+                        "language__ku"
+                      ],
+                      [
+                        "Kyrgyz",
+                        "language__ky"
+                      ],
+                      [
+                        "Lao",
+                        "language__lo"
+                      ],
+                      [
+                        "Latin",
+                        "language__la"
+                      ],
+                      [
+                        "Latvian",
+                        "language__lv"
+                      ],
+                      [
+                        "Lezghian",
+                        "language__lez"
+                      ],
+                      [
+                        "Limburgish",
+                        "language__li"
+                      ],
+                      [
+                        "Lithuanian",
+                        "language__lt"
+                      ],
+                      [
+                        "Lojban",
+                        "language__jbo"
+                      ],
+                      [
+                        "Lombard",
+                        "language__lmo"
+                      ],
+                      [
+                        "Low german",
+                        "language__nds"
+                      ],
+                      [
+                        "Lower sorbian",
+                        "language__dsb"
+                      ],
+                      [
+                        "Luxembourgish",
+                        "language__lb"
+                      ],
+                      [
+                        "Macedonian",
+                        "language__mk"
+                      ],
+                      [
+                        "Maithili",
+                        "language__mai"
+                      ],
+                      [
+                        "Malagasy",
+                        "language__mg"
+                      ],
+                      [
+                        "Malay",
+                        "language__ms"
+                      ],
+                      [
+                        "Malayalam",
+                        "language__ml"
+                      ],
+                      [
+                        "Maltese",
+                        "language__mt"
+                      ],
+                      [
+                        "Manx",
+                        "language__gv"
+                      ],
+                      [
+                        "Marathi",
+                        "language__mr"
+                      ],
+                      [
+                        "Mari",
+                        "language__mhr"
+                      ],
+                      [
+                        "Mazanderani",
+                        "language__mzn"
+                      ],
+                      [
+                        "Minangkabau",
+                        "language__min"
+                      ],
+                      [
+                        "Mingrelian",
+                        "language__xmf"
+                      ],
+                      [
+                        "Mirandese",
+                        "language__mwl"
+                      ],
+                      [
+                        "Mongolian",
+                        "language__mn"
+                      ],
+                      [
+                        "Neapolitan",
+                        "language__nap"
+                      ],
+                      [
+                        "Nepali",
+                        "language__ne"
+                      ],
+                      [
+                        "Newari",
+                        "language__new"
+                      ],
+                      [
+                        "Northern frisian",
+                        "language__frr"
+                      ],
+                      [
+                        "Northern luri",
+                        "language__lrc"
+                      ],
+                      [
+                        "Norwegian",
+                        "language__no"
+                      ],
+                      [
+                        "Norwegian nynorsk",
+                        "language__nn"
+                      ],
+                      [
+                        "Occitan",
+                        "language__oc"
+                      ],
+                      [
+                        "Odia",
+                        "language__or"
+                      ],
+                      [
+                        "Ossetic",
+                        "language__os"
+                      ],
+                      [
+                        "Palatine german",
+                        "language__pfl"
+                      ],
+                      [
+                        "Pampanga",
+                        "language__pam"
+                      ],
+                      [
+                        "Pashto",
+                        "language__ps"
+                      ],
+                      [
+                        "Persian",
+                        "language__fa"
+                      ],
+                      [
+                        "Piedmontese",
+                        "language__pms"
+                      ],
+                      [
+                        "Polish",
+                        "language__pl"
+                      ],
+                      [
+                        "Portuguese",
+                        "language__pt"
+                      ],
+                      [
+                        "Punjabi",
+                        "language__pa"
+                      ],
+                      [
+                        "Quechua",
+                        "language__qu"
+                      ],
+                      [
+                        "Romanian",
+                        "language__ro"
+                      ],
+                      [
+                        "Romansh",
+                        "language__rm"
+                      ],
+                      [
+                        "Russian",
+                        "language__ru"
+                      ],
+                      [
+                        "Rusyn",
+                        "language__rue"
+                      ],
+                      [
+                        "Sanskrit",
+                        "language__sa"
+                      ],
+                      [
+                        "Sardinian",
+                        "language__sc"
+                      ],
+                      [
+                        "Scots",
+                        "language__sco"
+                      ],
+                      [
+                        "Scottish gaelic",
+                        "language__gd"
+                      ],
+                      [
+                        "Serbian",
+                        "language__sr"
+                      ],
+                      [
+                        "Serbo-croatian",
+                        "language__sh"
+                      ],
+                      [
+                        "Sicilian",
+                        "language__scn"
+                      ],
+                      [
+                        "Sindhi",
+                        "language__sd"
+                      ],
+                      [
+                        "Sinhala",
+                        "language__si"
+                      ],
+                      [
+                        "Slovak",
+                        "language__sk"
+                      ],
+                      [
+                        "Slovenian",
+                        "language__sl"
+                      ],
+                      [
+                        "Somali",
+                        "language__so"
+                      ],
+                      [
+                        "Spanish",
+                        "language__es"
+                      ],
+                      [
+                        "Sundanese",
+                        "language__su"
+                      ],
+                      [
+                        "Swahili",
+                        "language__sw"
+                      ],
+                      [
+                        "Swedish",
+                        "language__sv"
+                      ],
+                      [
+                        "Tagalog",
+                        "language__tl"
+                      ],
+                      [
+                        "Tajik",
+                        "language__tg"
+                      ],
+                      [
+                        "Tamil",
+                        "language__ta"
+                      ],
+                      [
+                        "Tatar",
+                        "language__tt"
+                      ],
+                      [
+                        "Telugu",
+                        "language__te"
+                      ],
+                      [
+                        "Thai",
+                        "language__th"
+                      ],
+                      [
+                        "Tibetan",
+                        "language__bo"
+                      ],
+                      [
+                        "Tosk albanian",
+                        "language__als"
+                      ],
+                      [
+                        "Turkish",
+                        "language__tr"
+                      ],
+                      [
+                        "Turkmen",
+                        "language__tk"
+                      ],
+                      [
+                        "Tuvinian",
+                        "language__tyv"
+                      ],
+                      [
+                        "Ukrainian",
+                        "language__uk"
+                      ],
+                      [
+                        "Upper sorbian",
+                        "language__hsb"
+                      ],
+                      [
+                        "Urdu",
+                        "language__ur"
+                      ],
+                      [
+                        "Uyghur",
+                        "language__ug"
+                      ],
+                      [
+                        "Uzbek",
+                        "language__uz"
+                      ],
+                      [
+                        "Venetian",
+                        "language__vec"
+                      ],
+                      [
+                        "Veps",
+                        "language__vep"
+                      ],
+                      [
+                        "Vietnamese",
+                        "language__vi"
+                      ],
+                      [
+                        "Volapük",
+                        "language__vo"
+                      ],
+                      [
+                        "Walloon",
+                        "language__wa"
+                      ],
+                      [
+                        "Waray",
+                        "language__war"
+                      ],
+                      [
+                        "Welsh",
+                        "language__cy"
+                      ],
+                      [
+                        "West flemish",
+                        "language__vls"
+                      ],
+                      [
+                        "Western frisian",
+                        "language__fy"
+                      ],
+                      [
+                        "Western mari",
+                        "language__mrj"
+                      ],
+                      [
+                        "Western panjabi",
+                        "language__pnb"
+                      ],
+                      [
+                        "Wu chinese",
+                        "language__wuu"
+                      ],
+                      [
+                        "Yakut",
+                        "language__sah"
+                      ],
+                      [
+                        "Yiddish",
+                        "language__yi"
+                      ],
+                      [
+                        "Yoruba",
+                        "language__yo"
+                      ],
+                      [
+                        "Zaza",
+                        "language__diq"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729725017236,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Language",
+                      "name": "field_standard::intelligent_triage_language",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "select",
+                    "custom": true,
+                    "custom_field_id": 56729731884948,
+                    "extends_schema": false,
+                    "label": "Deployment Environment",
+                    "name": "field_56729731884948",
+                    "optional": true,
+                    "pick_list": [
+                      [
+                        "Development",
+                        "development"
+                      ],
+                      [
+                        "Test / UAT",
+                        "test_uat"
+                      ],
+                      [
+                        "Production",
+                        "production"
+                      ],
+                      [
+                        "Unknown",
+                        "unknown"
+                      ]
+                    ],
+                    "toggle_field": {
+                      "control_type": "text",
+                      "custom": true,
+                      "custom_field_id": 56729731884948,
+                      "hint": "Enter the \u003cb\u003etag value\u003c/b\u003e of the option",
+                      "label": "Deployment Environment",
+                      "name": "field_56729731884948",
+                      "optional": true,
+                      "toggle_hint": "Enter custom value",
+                      "type": "string"
+                    },
+                    "toggle_hint": "Select from list",
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Result type",
+                "name": "result_type",
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Total tickets",
+            "name": "count",
+            "parse_output": "integer_conversion",
+            "type": "integer"
+          }
+        ],
+        "input": {
+          "per_page": "10",
+          "tags_string": "demo"
+        },
+        "keyword": "action",
+        "name": "search_ticket",
+        "number": 1,
+        "provider": "zendesk",
+        "skip": false,
+        "uuid": "search-tickets-001",
+        "visible_config_fields": [
+          "tags_string",
+          "per_page"
+        ]
+      },
+      {
+        "as": "return_result",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "folder": "connections",
+        "name": "Support Ticket Triage – Zendesk",
+        "zip_name": "connections/support_ticket_triage_zendesk.connection.json"
+      },
+      "keyword": "application",
+      "provider": "zendesk",
+      "skip_validation": false
+    }
+  ],
+  "description": "Searches tickets by tag. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: Zendesk search tickets",
+  "private": false,
+  "version": 1
+}
