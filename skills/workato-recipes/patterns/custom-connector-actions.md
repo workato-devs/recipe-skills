@@ -138,6 +138,36 @@ SDK connectors expose their input/output schemas via `extended_input_schema` and
 
 ---
 
+## Finding and Rewriting the Provider Name
+
+Never type or copy a provider name. Ask the target workspace for it.
+
+**Find it.** `wk connectors list --json` lists the custom SDK connectors installed in the workspace. Each entry has a `name` and a `title`. The `name` is the provider string that recipes use, and the `title` is the display name, so choose the entry by title:
+
+```json
+{ "id": 4809, "name": "notion_connector_2100011294_1797617098", "title": "Notion" }
+```
+
+For a connector that already has a connection, `wk connections list --json` shows the same string in each connection's `application` field.
+
+**Why it differs.** In `{connector_name}_connector_{workspace_id}_{connector_id}`, the first number is the id of the workspace the connector is installed in (it matched the workspace id in the project's `wk.toml`), and the second is the connector's id there. A community-library connector is the same code in every region, but each workspace or region that installs it gets its own copy with its own ids. A recipe built in one region carries that region's provider string, and the same connector in another region has a different one.
+
+**Rewrite it.** Before pushing recipes from another workspace, replace the old provider string with the new one in every recipe and connection file. The string is unique, so a plain text replacement is safe. It appears in the config entry, in each step's `provider`, and inside datapill strings.
+
+```bash
+OLD=notion_connector_9029201_1791477040   # the value found in the files
+NEW=notion_connector_2100011294_1797617098 # from `wk connectors list --json`
+grep -rl "$OLD" . | xargs sed -i '' "s/$OLD/$NEW/g"   # GNU sed: use -i without ''
+```
+
+Then lint and push with `wk push`. Do not use `wk recipes update` for this, because it does not map the connection or adapter and fails with `invalid_recipe_config` when the recipe names another workspace's adapter.
+
+**Going back.** A recipe pulled from a workspace carries that workspace's provider. When contributing it to a shared repository, rewrite it to the repository's canonical value first so pulls do not rewrite every file.
+
+**Linting.** `wk lint` matches `lint-rules.json` to a recipe by the exact provider string. A workspace-specific provider never matches, so its steps report `ACTION_NAME_UNVERIFIED`. That is expected, and it does not mean the recipe is wrong.
+
+---
+
 ## Portability Considerations
 
 SDK connector recipes have portability constraints:
@@ -151,7 +181,7 @@ SDK connector recipes have portability constraints:
 When deploying to a different workspace:
 
 1. Install the same SDK connector in the target workspace
-2. Update the `provider` field with the target workspace's connector ID
+2. Update the `provider` field with the target workspace's connector provider name (see [Finding and Rewriting the Provider Name](#finding-and-rewriting-the-provider-name))
 3. Update `account_id.name` to match the target connection name
 4. Update `account_id.zip_name` if folder structure differs
 
