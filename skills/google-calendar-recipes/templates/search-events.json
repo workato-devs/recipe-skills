@@ -1,0 +1,124 @@
+{
+  "code": {
+    "as": "execute_trigger",
+    "block": [
+      {
+        "as": "search_events_001",
+        "extended_input_schema": [],
+        "extended_output_schema": [],
+        "input": {
+          "id": "primary",
+          "q": "[demo]",
+          "singleEvents": "true"
+        },
+        "keyword": "action",
+        "name": "search_events",
+        "number": 1,
+        "provider": "google_calendar",
+        "skip": false,
+        "toggleCfg": {
+          "id": true,
+          "singleEvents": true
+        },
+        "uuid": "search-events-001",
+        "visible_config_fields": [
+          "id",
+          "q",
+          "singleEvents"
+        ]
+      },
+      {
+        "as": "return_result",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "folder": "connections",
+        "name": "Asana Tasks to Google Calendar – Google Calendar",
+        "zip_name": "connections/asana_tasks_to_google_calendar_google_calendar.connection.json"
+      },
+      "keyword": "application",
+      "provider": "google_calendar",
+      "skip_validation": false
+    }
+  ],
+  "description": "Searches the primary calendar for events containing a marker. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: Calendar search events",
+  "private": false,
+  "version": 1
+}
