@@ -60,6 +60,7 @@ patterns:
   - patterns/api-platform-artifacts.md
   - patterns/variables-and-lists.md
   - patterns/python-snippets.md
+  - patterns/demo-data-recipes.md
 
 # Validation checklist
 validation:
