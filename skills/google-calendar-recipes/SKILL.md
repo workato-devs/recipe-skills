@@ -92,6 +92,14 @@ Run the base checklist first, then [validation-checklist.md](validation-checklis
 
 ---
 
+## Templates
+
+- [templates/search-events.json](templates/search-events.json): Searches the primary calendar for events containing a marker, the first step of a marker-based cleanup.
+
+Every template was pushed to a Workato workspace with `wk push` and run with **Test recipe**, and it succeeded. Replace `account_id.name` and `zip_name` in `config` with the connection in your own project. Templates are callable (function) recipes that return a fixed status, so keep them as starting points and replace the return with your own result.
+
+---
+
 ## References
 
 - [lint-rules.json](lint-rules.json): valid action and trigger names

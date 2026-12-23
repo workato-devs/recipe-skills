@@ -18,6 +18,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/search-events.json
+
 patterns:
   - patterns/calendar-windows-and-demo-events.md
 
