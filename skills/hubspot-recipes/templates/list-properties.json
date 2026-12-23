@@ -1,0 +1,119 @@
+{
+  "code": {
+    "as": "execute_trigger",
+    "block": [
+      {
+        "as": "list_properties_001",
+        "extended_input_schema": [],
+        "extended_output_schema": [],
+        "input": {
+          "hs_object": "contact"
+        },
+        "keyword": "action",
+        "name": "list_properties",
+        "number": 1,
+        "provider": "hubspot",
+        "skip": false,
+        "toggleCfg": {
+          "hs_object": false
+        },
+        "uuid": "list-properties-001",
+        "visible_config_fields": [
+          "hs_object"
+        ]
+      },
+      {
+        "as": "return_result",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "folder": "connections",
+        "name": "Event Prep – HubSpot",
+        "zip_name": "connections/event_prep_hubspot.connection.json"
+      },
+      "keyword": "application",
+      "provider": "hubspot",
+      "skip_validation": false
+    }
+  ],
+  "description": "Lists the contact properties in HubSpot. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: HubSpot list properties",
+  "private": false,
+  "version": 1
+}

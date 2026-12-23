@@ -31,6 +31,7 @@ Workato Developer Skills teach AI agents how to generate valid Workato recipe JS
 | [asana-recipes](skills/asana-recipes/) | Asana | 16 | 2 |
 | [datatable-recipes](skills/datatable-recipes/) | Workato Data Tables | 7 | 4 |
 | [gmail-recipes](skills/gmail-recipes/) | Gmail | 3 | 1 |
+| [hubspot-recipes](skills/hubspot-recipes/) | HubSpot | 48 | 6 |
 | [jira-recipes](skills/jira-recipes/) | Jira | 17 | 11 |
 | [salesforce-recipes](skills/salesforce-recipes/) | Salesforce | 32 | 15 |
 | [slack-recipes](skills/slack-recipes/) | Slack (native + Workbot) | 9 | 2 |
@@ -122,6 +123,7 @@ Skills are structured around a key principle: **lint rules own the "what," instr
 - [workato-recipes](skills/workato-recipes/SKILL.md) -- Recipe fundamentals and base patterns
 - [asana-recipes](skills/asana-recipes/SKILL.md) -- Asana task and project management
 - [gmail-recipes](skills/gmail-recipes/SKILL.md) -- Gmail email operations
+- [hubspot-recipes](skills/hubspot-recipes/SKILL.md) -- HubSpot CRM records, custom properties and batch endpoints
 - [jira-recipes](skills/jira-recipes/SKILL.md) -- Jira issue tracking and JQL
 - [salesforce-recipes](skills/salesforce-recipes/SKILL.md) -- Salesforce CRM operations
 - [slack-recipes](skills/slack-recipes/SKILL.md) -- Slack and Workbot integration
