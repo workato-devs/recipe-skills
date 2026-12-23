@@ -24,7 +24,7 @@ Notion is not a built-in Workato connector. It is a **community-library connecto
 
 ### ALWAYS:
 1. **Confirm the connector is installed and released.** In Workato: Community Library, Custom Connectors, Notion, **Install**, then **Release**. Installing alone is not enough, and a push fails until it is done.
-2. **Find the provider name** from an existing Notion connection or recipe in the workspace (see [Provider Name](#provider-name)). Never copy a provider name from another workspace.
+2. **Find the provider name** with `wk connectors list --json` (see [Provider Name](#provider-name)). Never copy a provider name from another workspace.
 3. **Ask for the connection name.** It is the exact name of the Notion connection in Workato.
 4. **Do not search the recipe builder for Notion actions.** It returns none. Hand-write the HTTP steps.
 5. **Use exact title matching** whenever a recipe looks something up by name and then changes it.
@@ -56,13 +56,11 @@ Use this skill when a recipe, genie skill, or demo-data recipe needs to read or 
 
 ## Provider Name
 
-A community connector's provider name is generated when it is installed and looks like `notion_connector_<number>_<number>`. The numbers belong to the workspace, so a recipe copied from another workspace will not import.
+A community connector's provider name looks like `notion_connector_<workspace id>_<connector id>`. Every workspace and region that installs the connector gets its own copy with its own ids, so a Notion recipe built in one region will not import into another until its provider string is rewritten.
 
-To find the name:
-- Read the `provider` of the Notion entry in the `config` array of any recipe that already uses the connection, or
-- Read it from the connection file after `wk pull`.
+Find the right value in the target workspace with `wk connectors list --json` (the entry whose `title` is `Notion`; its `name` is the provider), then replace the old string in every recipe and connection file. The base skill's [custom-connector-actions.md](../workato-recipes/patterns/custom-connector-actions.md) has the full procedure.
 
-Use that exact string for the config entry and for every step's `provider`.
+Because the provider is workspace-specific, `wk lint` cannot apply `lint-rules.json` to Notion steps. Expect `ACTION_NAME_UNVERIFIED` on each of them.
 
 ---
 
