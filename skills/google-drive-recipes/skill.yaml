@@ -1,0 +1,37 @@
+# Google Drive Recipes Skill for Workato
+name: google-drive-recipes
+version: 1.0.0
+description: >
+  Google Drive integration recipes for Workato. Enables AI agents to generate valid recipe JSON for uploading, searching, moving and deleting files and for managing sharing permissions, including returning a link instead of file contents.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Upload, copy, move, rename, download and delete files
+  - Search files and folders
+  - Add, update and remove sharing permissions
+  - React to new files, folders and activity
+  - Return a share link instead of file contents
+
+entry_point: SKILL.md
+
+templates:
+  - templates/search-files.json
+
+patterns:
+  - patterns/share-generated-files.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - google-drive
+
+tags:
+  - google-drive
+  - integration
+  - recipes
