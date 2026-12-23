@@ -17,6 +17,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/run-custom-sql.json
+
 patterns:
   - patterns/read-only-agent-queries.md
 

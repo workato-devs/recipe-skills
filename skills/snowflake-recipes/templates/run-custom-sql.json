@@ -1,0 +1,158 @@
+{
+  "code": {
+    "as": "execute_trigger",
+    "block": [
+      {
+        "as": "run_sql_001",
+        "extended_input_schema": [
+          {
+            "control_type": "form-schema-builder",
+            "hint": "Provide optional parameters for the SQL query.",
+            "label": "Parameters",
+            "name": "parameters",
+            "optional": true,
+            "override": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": true,
+                "label": "Schema",
+                "name": "schema",
+                "type": "string"
+              },
+              {
+                "label": "Data",
+                "name": "data",
+                "optional": true,
+                "properties": [],
+                "type": "object"
+              }
+            ],
+            "sticky": true,
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "label": "Rows",
+            "name": "rows",
+            "of": "object",
+            "properties": [],
+            "type": "array"
+          },
+          {
+            "control_type": "number",
+            "label": "Rows affected",
+            "name": "rows_affected",
+            "parse_output": "integer_conversion",
+            "type": "integer"
+          }
+        ],
+        "input": {
+          "sql": "SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE, COMMENT, ORDINAL_POSITION FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'PUBLIC' AND TABLE_NAME = 'EXAMPLE_TABLE' ORDER BY ORDINAL_POSITION",
+          "update_only": "false"
+        },
+        "keyword": "action",
+        "name": "run_custom_sql",
+        "number": 1,
+        "provider": "snowflake",
+        "toggleCfg": {
+          "update_only": true
+        },
+        "uuid": "run-sql-001"
+      },
+      {
+        "as": "return_result",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Status",
+                "name": "status",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "status": "ok"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 2,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "return-result-002",
+        "visible_config_fields": [
+          "result",
+          "result.demo_tasks",
+          "result.demo_events",
+          "result.status"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [],
+    "input": {
+      "result_schema_json": "[{\"name\": \"status\", \"type\": \"string\", \"label\": \"Status\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "execute-trigger-000",
+    "visible_config_fields": [
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": {
+        "folder": "connections",
+        "name": "Ask Your Data Warehouse – Snowflake",
+        "zip_name": "connections/ask_your_data_warehouse_snowflake.connection.json"
+      },
+      "keyword": "application",
+      "provider": "snowflake",
+      "skip_validation": false
+    }
+  ],
+  "description": "Runs one read-only SQL statement. Read-only skill template. Run it with Test recipe; it never needs to be started.",
+  "name": "Skill template: Snowflake run custom SQL",
+  "private": false,
+  "version": 1
+}
