@@ -1,0 +1,38 @@
+# Zendesk Recipes Skill for Workato
+name: zendesk-recipes
+version: 1.0.0
+description: >
+  Zendesk integration recipes for Workato. Enables AI agents to generate valid recipe JSON for searching and updating tickets, users and organizations, working with Help Center articles and custom objects, and calling the Zendesk API with adhoc HTTP, including tag-based queues and demo data.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Search, create, update, close and delete tickets
+  - Create and search users and organizations
+  - Work with Help Center articles and custom object records
+  - React to new, updated and deleted tickets, users and organizations
+  - Adhoc HTTP for Zendesk API operations
+  - Build tag-based ticket queues and repeatable demo data
+
+entry_point: SKILL.md
+
+templates:
+  - templates/search-tickets.json
+
+patterns:
+  - patterns/ticket-queues-and-demo-data.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - zendesk
+
+tags:
+  - zendesk
+  - integration
+  - recipes

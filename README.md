@@ -34,6 +34,7 @@ Workato Developer Skills teach AI agents how to generate valid Workato recipe JS
 | [jira-recipes](skills/jira-recipes/) | Jira | 17 | 11 |
 | [salesforce-recipes](skills/salesforce-recipes/) | Salesforce | 32 | 15 |
 | [slack-recipes](skills/slack-recipes/) | Slack (native + Workbot) | 9 | 2 |
+| [zendesk-recipes](skills/zendesk-recipes/) | Zendesk | 37 | 12 |
 | [stripe-recipes](skills/stripe-recipes/) | Stripe | 7 | 4 |
 
 Action and trigger counts reflect what is audited in each skill's `lint-rules.json`. All connectors also support `__adhoc_http_action` for API operations beyond the native action set.
@@ -125,6 +126,7 @@ Skills are structured around a key principle: **lint rules own the "what," instr
 - [jira-recipes](skills/jira-recipes/SKILL.md) -- Jira issue tracking and JQL
 - [salesforce-recipes](skills/salesforce-recipes/SKILL.md) -- Salesforce CRM operations
 - [slack-recipes](skills/slack-recipes/SKILL.md) -- Slack and Workbot integration
+- [zendesk-recipes](skills/zendesk-recipes/SKILL.md) -- Zendesk tickets, users, organizations, tags and demo data
 - [stripe-recipes](skills/stripe-recipes/SKILL.md) -- Stripe payment processing
 
 ### Project
