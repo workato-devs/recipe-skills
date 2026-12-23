@@ -192,6 +192,35 @@ For genie skills, **the canonical "fail with a message" pattern is `workflow_ret
 
 ---
 
+## Response Size
+
+Whatever `workflow_return_result` returns goes into the calling agent's context window. Large results slow the agent, cost tokens, and can overflow the client. This applies to genie skills and to recipes exposed as MCP tools.
+
+No hard platform limit has been verified here. Treat roughly 10 KB per result as a conservative ceiling.
+
+**Return** a short summary, the ids a follow-up call needs, and a link when the user must open the full item.
+
+**Do not return**
+- Base64 or other binary content (audio, images, files). Upload it somewhere and return the link.
+- Full record lists. Return a count, the top few items, and a way to get more.
+- Raw vendor responses.
+
+**Keep the full payload in the job report.** Each step's input and output is visible in the recipe's job report. Put the large value in an earlier step, return only a summary, and have the agent's reply point to the job report for details.
+
+**CORRECT**
+```json
+"result": { "success": "true", "audio_url": "https://example.com/recap.mp3", "summary": "Sprint 14: 21 of 26 points done." }
+```
+
+**WRONG**
+```json
+"result": { "success": "true", "audio_base64": "<tens of thousands of characters>" }
+```
+
+Callers that run the skill through an MCP tool receive the returned object under a `result` key. Read fields from `result`, not from the top level.
+
+---
+
 ## Companion `.agentic_skill.json` File
 
 The companion file lives next to the recipe and tells the genie's tool catalog where the implementation lives:
@@ -229,6 +258,7 @@ The `trigger_description` on this file appears to be ignored by the UI (see gotc
 - [ ] Error paths use `workflow_return_result` with `success: false` (NOT `stop` with `stop_with_error: "true"`)
 - [ ] Config entry for `workato_genie` includes `"name": "workato_genie"`, `"account_id": null`, and `"skip_validation": false`
 - [ ] `workflow_return_result` has both `extended_input_schema` and `extended_output_schema` matching the result fields
+- [ ] Result stays small (about 10 KB or less): no base64 or binary content, no full record lists, no raw vendor responses
 
 ---
 
