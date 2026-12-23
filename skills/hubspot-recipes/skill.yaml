@@ -23,6 +23,9 @@ capabilities:
 
 entry_point: SKILL.md
 
+templates:
+  - templates/list-properties.json
+
 patterns:
   - patterns/custom-properties-and-batch-endpoints.md
 
