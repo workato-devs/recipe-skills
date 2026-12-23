@@ -1,0 +1,36 @@
+# Snowflake Recipes Skill for Workato
+name: snowflake-recipes
+version: 1.0.0
+description: >
+  Snowflake integration recipes for Workato. Enables AI agents to generate valid recipe JSON for running SQL, selecting and writing rows, and reacting to row changes, with guidance for read-only agent access, separate roles and key-pair authentication.
+
+author: Workato
+license: MIT
+
+extends: workato-recipes
+
+capabilities:
+  - Run custom SQL and select, insert, update, upsert and delete rows
+  - React to new or updated rows and scheduled queries
+  - Restrict agent queries to read-only access
+  - Create and remove demo tables repeatably
+
+entry_point: SKILL.md
+
+templates:
+  - templates/run-custom-sql.json
+
+patterns:
+  - patterns/read-only-agent-queries.md
+
+validation:
+  - validation-checklist.md
+
+platforms:
+  - workato
+  - snowflake
+
+tags:
+  - snowflake
+  - integration
+  - recipes
