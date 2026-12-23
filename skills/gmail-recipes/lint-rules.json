@@ -4,9 +4,19 @@
   "connector_internals": [],
   "valid_action_names": [
     "__adhoc_http_action",
+    "add_labels",
+    "create_draft",
     "download_attachment",
     "get_email_or_draft_by_id",
-    "send_mail"
+    "get_thread",
+    "list_drafts",
+    "list_labels",
+    "remove_labels",
+    "search_messages",
+    "search_threads",
+    "send_draft",
+    "send_mail",
+    "update_draft"
   ],
   "valid_trigger_names": [
     "new_email"

@@ -51,16 +51,16 @@ With this skill loaded, you can:
 ## Gmail Connector
 
 This skill covers the **native Gmail connector** (`gmail`) which provides:
-- 3 native actions for core email operations (send, get by ID, download attachment)
+- Native actions for sending, reading, searching, drafts, threads and applying or removing labels (see `lint-rules.json`)
 - 1 trigger for new email arrival
-- Adhoc HTTP actions for all other Gmail REST API operations (list, search, labels, user info, modify, delete, threads, drafts)
+- Adhoc HTTP actions for Gmail REST API operations the native actions do not cover (user info, message delete and trash, creating or deleting labels)
 
 ### Connector Limitations
 
 > **Important:** The native Gmail connector is built on the **Gmail REST API v1** with a hardcoded base URL (`https://www.googleapis.com/gmail/v1/users/`). This means:
 >
-> - **3 native actions + 1 trigger** — covers send, get email/draft by ID, and download attachment
-> - **Adhoc HTTP required** for most operations: list/search emails, labels, user info, message modification, deletion, threads, drafts
+> - **Native actions + 1 trigger** — cover send, get email/draft by ID, search messages and threads, drafts, applying and removing labels, and download attachment
+> - **Adhoc HTTP required** for operations with no native action: user info, message deletion and trash, creating or deleting labels
 > - **API version locked** - Cannot access newer Gmail API features not in v1
 >
 > If a user needs functionality not supported by the v1 API, recommend they:
@@ -160,7 +160,7 @@ For optional query parameters, use `.presence || skip`:
 
 ## Native Connector Guidance
 
-The Gmail connector provides 3 native actions and 1 trigger. See `lint-rules.json` for the authoritative list of valid action and trigger names.
+The Gmail connector provides native actions and 1 trigger. See `lint-rules.json` for the authoritative list of valid action and trigger names.
 
 ### Trigger
 
@@ -172,13 +172,15 @@ The Gmail connector provides 3 native actions and 1 trigger. See `lint-rules.jso
 - **`send_mail`** — Send an email (text or HTML) with optional attachments. See [detail below](#send_mail-detail).
 - **`get_email_or_draft_by_id`** — Get full details of a single email or draft by message ID. Returns headers, body, labels, snippet.
 - **`download_attachment`** — Download an attachment by message ID and attachment ID.
+- **`search_messages`** / **`search_threads`** — Find messages or threads with Gmail query syntax. **`get_thread`** reads one thread.
+- **`create_draft`**, **`update_draft`**, **`send_draft`**, **`list_drafts`** — Draft workflows. Use a draft when a person should review before sending.
+- **`list_labels`**, **`add_labels`**, **`remove_labels`** — Read labels and apply or remove them on messages.
 
-**Adhoc HTTP required for everything else:**
-- **List/search emails** — Use `__adhoc_http_action` with `GET me/messages` and Gmail query syntax via the `q` parameter. See [adhoc patterns below](#adhoc-http-patterns).
-- **Labels** — List, create, modify, delete, apply, or remove labels via `me/labels` endpoints.
+**Adhoc HTTP required for what has no native action:**
+- **Creating, modifying or deleting labels** — via `me/labels` endpoints. See [adhoc patterns below](#adhoc-http-patterns).
 - **User info** — Get Gmail profile via `me/profile`.
-- **Message operations** — Modify (add/remove labels, archive), delete, trash via `me/messages/{id}/modify`, `me/messages/{id}/trash`.
-- **Threads and drafts** — Full thread and draft management via `me/threads`, `me/drafts`.
+- **Message deletion and trash** — via `me/messages/{id}/trash` and the delete endpoint.
+- **Anything the native search does not express** — use `GET me/messages` with the `q` parameter.
 
 See `patterns/gmail-api-reference.md` for the full endpoint catalog.
 

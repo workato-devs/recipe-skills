@@ -30,7 +30,7 @@ Workato Developer Skills teach AI agents how to generate valid Workato recipe JS
 |-------|-----------|:-:|:-:|
 | [asana-recipes](skills/asana-recipes/) | Asana | 16 | 2 |
 | [datatable-recipes](skills/datatable-recipes/) | Workato Data Tables | 7 | 4 |
-| [gmail-recipes](skills/gmail-recipes/) | Gmail | 3 | 1 |
+| [gmail-recipes](skills/gmail-recipes/) | Gmail | 13 | 1 |
 | [jira-recipes](skills/jira-recipes/) | Jira | 17 | 11 |
 | [salesforce-recipes](skills/salesforce-recipes/) | Salesforce | 32 | 15 |
 | [slack-recipes](skills/slack-recipes/) | Slack (native + Workbot) | 9 | 2 |
